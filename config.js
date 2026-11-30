@@ -10,7 +10,7 @@ window.ML_CONFIG = {
   },
 
   // WhatsApp del negocio para reservas, con código de país. Ej: "50688887777"
-  whatsappReservas: "",
+  whatsappReservas: "50686901930",
 
   // Datos para el anticipo por SINPE Móvil
   sinpe: { numero: "", nombre: "" },
