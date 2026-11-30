@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Reservas · Mata Limón</title>
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Archivo:wght@400;600;800&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sun:#f28a1c; --sun-deep:#d9480f; --coral:#c2253a;
+  --sea:#0f8fb3; --sea-deep:#0b3a4a; --sand:#fbf3e6; --sand-2:#f3e4cb;
+  --ink:#1d1a17; --muted:#6b6258; --card:#fffaf2; --line:#e7d6bb; --ok:#2f9e44;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--sand);color:var(--ink);line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;line-height:1.1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:20;background:rgba(11,58,74,.96);color:#fff}
+header .wrap{display:flex;align-items:center;gap:10px;min-height:60px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+header img{width:38px;height:38px;border-radius:50%;background:#fff}
+header b{font-size:1.05rem}
+header .sp{flex:1}
+.sync{font-size:.8rem;opacity:.85}
+.sync i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#51cf66;margin-right:6px}
+.sync.err i{background:var(--coral)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:999px;font:800 .9rem Archivo,sans-serif;text-decoration:none;border:0;cursor:pointer;background:var(--sun);color:#fff;min-height:42px}
+.btn.ghost{background:transparent;border:2px solid var(--sea);color:var(--sea)}
+.btn.lite{background:rgba(255,255,255,.14);color:#fff}
+.btn.ok{background:var(--ok)}
+.btn.wa{background:#25d366}
+.btn.danger{background:transparent;border:2px solid var(--coral);color:var(--coral)}
+.btn:disabled{opacity:.55;cursor:wait}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+main{padding:20px 0 60px;display:grid;gap:20px}
+#login{max-width:380px;margin:60px auto}
+#login h1{font-size:1.6rem;margin:10px 0}
+.campo{display:grid;gap:6px;margin-top:12px;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.campo input,.campo select{font:600 1rem Archivo,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px;text-transform:none;letter-spacing:0;width:100%}
+.msg{margin-top:12px;color:var(--coral);font-weight:700}
+.cal-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.cal-top h2{font-size:1.4rem;flex:1}
+.cal-top .campo{margin:0;min-width:170px}
+.ley{display:flex;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:10px}
+.ley span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px}
+.dow{font-size:.72rem;text-transform:uppercase;font-weight:800;color:var(--muted);text-align:center;padding:4px 0}
+.dia{background:#fff;border:1px solid var(--line);border-radius:10px;min-height:78px;padding:5px;display:flex;flex-direction:column;gap:3px;cursor:pointer;text-align:left;font:inherit;color:inherit;min-width:0}
+.dia.fuera{opacity:.4}
+.dia.hoy{border:2px solid var(--sun)}
+.dia.sel{outline:3px solid var(--sea);outline-offset:-1px}
+.dia .n{font-weight:800;font-size:.85rem}
+.chip{display:block;font-size:.7rem;font-weight:700;color:#fff;border-radius:5px;padding:1px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-pendiente{background:var(--sun)} .st-confirmada{background:var(--sea)} .st-pagada{background:var(--ok)}
+.mas{font-size:.7rem;color:var(--muted);font-weight:700}
+@media(max-width:600px){.dia{min-height:56px;padding:3px}.chip{font-size:0;height:7px;padding:0}.mas{font-size:.62rem}}
+.lista{display:grid;gap:12px}
+.lista h3{font-size:1.15rem}
+.res{background:#fff;border:1px solid var(--line);border-left:6px solid var(--c,var(--line));border-radius:14px;padding:14px 16px;display:grid;gap:8px}
+.res .top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.res .cod{font-family:"Archivo Black";color:var(--sea-deep)}
+.badge{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#fff;border-radius:999px;padding:3px 9px}
+.res dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.93rem}
+.res dt{color:var(--muted)}
+.res .acc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.res .acc input{flex:1;min-width:150px;font:600 .95rem Archivo,sans-serif;border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:42px}
+.vacio{color:var(--muted);font-size:.95rem}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:50;max-width:calc(100% - 32px)}
+@media(max-width:600px){.res .acc .btn{flex:1}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="logo.jpg" alt="">
+    <b>Reservas · Mata Limón</b>
+    <span class="sp"></span>
+    <span class="sync" id="sync" hidden><i></i><span id="sync-t">Sincronizando…</span></span>
+    <button class="btn lite" id="b-ics" hidden title="Descargar calendario .ics">📅 .ics</button>
+    <button class="btn lite" id="b-salir" hidden>Salir</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section id="login" class="card" hidden>
+    <div style="font-family:Pacifico;color:var(--sun-deep);font-size:1.3rem">Administración</div>
+    <h1>Entrar al panel</h1>
+    <form id="f-login">
+      <label class="campo">Correo<input id="l-email" type="email" autocomplete="username" required></label>
+      <label class="campo">Contraseña<input id="l-pass" type="password" autocomplete="current-password" required></label>
+      <p class="msg" id="l-msg" hidden></p>
+      <button class="btn" style="width:100%;margin-top:16px" id="l-btn">Entrar</button>
+    </form>
+  </section>
+
+  <main id="app" hidden>
+    <section class="card">
+      <div class="cal-top">
+        <button class="btn ghost" id="b-prev" aria-label="Mes anterior">‹</button>
+        <h2 id="mes"></h2>
+        <button class="btn ghost" id="b-next" aria-label="Mes siguiente">›</button>
+        <label class="campo">Cabina<select id="f-cab"><option value="">Todas</option></select></label>
+      </div>
+      <div class="ley">
+        <span style="--c:var(--sun)">Pendiente de anticipo</span>
+        <span style="--c:var(--sea)">Anticipo 50% pagado</span>
+        <span style="--c:var(--ok)">Pagada completa</span>
+      </div>
+      <div class="cal" id="cal"></div>
+    </section>
+
+    <section class="card lista">
+      <h3 id="dia-tit">Reservas del día</h3>
+      <div id="dia-lista" class="lista"></div>
+    </section>
+
+    <section class="card lista">
+      <h3>Pendientes de confirmar anticipo</h3>
+      <div id="pend" class="lista"></div>
+    </section>
+  </main>
+</div>
+
+<script src="config.js"></script>
+<script src="fs.js"></script>
+<script>
+(function () {
+  const { C, listo, campos, docDe, nombreDoc, pedir, noches, hoy, fechaBonita, colones,
+          idOcupacion, telWa, aFecha, aTexto, login, renovar, cabina } = window.ML;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const KEY = "ml-admin";
+  const guardarSesion = s => { try { localStorage.setItem(KEY, JSON.stringify({ refresh: s.refresh, email: s.email })); } catch (e) {} };
+  const leerSesion = () => { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
+  const borrarSesion = () => { try { localStorage.removeItem(KEY); } catch (e) {} };
+
+  let sesion = null, reservas = [], ultimaSync = 0;
+  let mes = (() => { const h = aFecha(hoy()); return new Date(Date.UTC(h.getUTCFullYear(), h.getUTCMonth(), 1)); })();
+  let diaSel = hoy();
+
+  function toast(t) {
+    const d = document.createElement("div"); d.className = "toast"; d.textContent = t;
+    document.body.appendChild(d); setTimeout(() => d.remove(), 3500);
+  }
+
+  async function token() {
+    if (sesion && Date.now() < sesion.vence) return sesion.token;
+    const r = await renovar(sesion.refresh);
+    sesion = { ...sesion, ...r }; guardarSesion(sesion);
+    return sesion.token;
+  }
+
+  // ---------- Sesión ----------
+  function verLogin(msg) {
+    $("app").hidden = true; $("login").hidden = false;
+    $("b-salir").hidden = $("b-ics").hidden = $("sync").hidden = true;
+    if (msg) { $("l-msg").textContent = msg; $("l-msg").hidden = false; }
+  }
+  function verApp() {
+    $("login").hidden = true; $("app").hidden = false;
+    $("b-salir").hidden = $("b-ics").hidden = $("sync").hidden = false;
+  }
+
+  $("f-login").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    $("l-msg").hidden = true; $("l-btn").disabled = true;
+    try {
+      sesion = await login($("l-email").value.trim(), $("l-pass").value);
+      guardarSesion(sesion); verApp(); await cargar();
+    } catch (e) {
+      verLogin(/INVALID|PASSWORD|EMAIL/.test(e.message) ? "Correo o contraseña incorrectos." : e.message);
+    }
+    $("l-btn").disabled = false;
+  });
+  $("b-salir").onclick = () => { borrarSesion(); sesion = null; reservas = []; verLogin(); };
+
+  // ---------- Datos ----------
+  async function cargar() {
+    if (!sesion) return;
+    const inicioGrid = aTexto(new Date(mes.getTime() - 7 * 864e5));
+    const desde = inicioGrid < hoy() ? inicioGrid : hoy();
+    try {
+      const r = await pedir(":runQuery", {
+        structuredQuery: {
+          from: [{ collectionId: "clientes" }],
+          where: { fieldFilter: { field: { fieldPath: "salida" }, op: "GREATER_THAN_OR_EQUAL", value: { stringValue: desde } } },
+          orderBy: [{ field: { fieldPath: "salida" } }],
+          limit: 1000
+        }
+      }, await token());
+      reservas = r.filter(x => x.document).map(x => docDe(x.document));
+      ultimaSync = Date.now();
+      $("sync").classList.remove("err");
+      pintar();
+    } catch (e) {
+      $("sync").classList.add("err");
+      $("sync-t").textContent = "Sin conexión";
+      if (/PERMISSION/.test(e.status || e.message)) verLogin("Este correo no tiene permiso de administración.");
+      else if (/Sesión vencida/.test(e.message)) { borrarSesion(); verLogin("La sesión venció, entrá de nuevo."); }
+    }
+  }
+
+  setInterval(() => {
+    if (ultimaSync) $("sync-t").textContent = "Sincronizado hace " + Math.round((Date.now() - ultimaSync) / 1000) + " s";
+  }, 1000);
+  setInterval(() => { if (sesion && document.visibilityState === "visible") cargar(); }, 30000);
+  document.addEventListener("visibilitychange", () => { if (sesion && document.visibilityState === "visible") cargar(); });
+
+  // ---------- Vista ----------
+  const activas = () => reservas.filter(r => r.estado !== "cancelada" && (!$("f-cab").value || r.cabina === $("f-cab").value));
+  const enDia = (r, f) => r.entrada <= f && f < r.salida;
+  const etiqueta = { pendiente: "Pendiente", confirmada: "Anticipo pagado", pagada: "Pagada", cancelada: "Cancelada" };
+  const color = { pendiente: "var(--sun)", confirmada: "var(--sea)", pagada: "var(--ok)", cancelada: "var(--muted)" };
+
+  function pintar() {
+    const t = mes.toLocaleDateString("es-CR", { month: "long", year: "numeric", timeZone: "UTC" });
+    $("mes").textContent = t.charAt(0).toUpperCase() + t.slice(1);
+    const lista = activas();
+    const primero = new Date(mes); const offset = (primero.getUTCDay() + 6) % 7; // lunes primero
+    const inicio = new Date(primero.getTime() - offset * 864e5);
+    let html = ["L", "K", "M", "J", "V", "S", "D"].map(d => `<div class="dow">${d}</div>`).join("");
+    for (let i = 0; i < 42; i++) {
+      const d = new Date(inicio.getTime() + i * 864e5), f = aTexto(d);
+      const del = lista.filter(r => enDia(r, f));
+      const fuera = d.getUTCMonth() !== mes.getUTCMonth();
+      if (i === 35 && fuera) break;
+      html += `<button class="dia${fuera ? " fuera" : ""}${f === hoy() ? " hoy" : ""}${f === diaSel ? " sel" : ""}" data-f="${f}">
+        <span class="n">${d.getUTCDate()}</span>
+        ${del.slice(0, 3).map(r => `<span class="chip st-${esc(r.estado)}">${esc(cabina(r.cabina).nombre)} · ${esc((r.nombre || "").split(" ")[0])}</span>`).join("")}
+        ${del.length > 3 ? `<span class="mas">+${del.length - 3}</span>` : ""}
+      </button>`;
+    }
+    $("cal").innerHTML = html;
+    $("cal").querySelectorAll(".dia").forEach(b => b.onclick = () => { diaSel = b.dataset.f; pintar(); });
+
+    $("dia-tit").textContent = "Reservas del " + fechaBonita(diaSel);
+    const delDia = lista.filter(r => enDia(r, diaSel) || r.salida === diaSel);
+    $("dia-lista").innerHTML = delDia.length ? delDia.map(tarjeta).join("") : `<p class="vacio">Sin reservas este día.</p>`;
+
+    const pend = reservas.filter(r => r.estado === "pendiente" && r.salida >= hoy()).sort((a, b) => a.entrada < b.entrada ? -1 : 1);
+    $("pend").innerHTML = pend.length ? pend.map(tarjeta).join("") : `<p class="vacio">No hay anticipos pendientes. 🙌</p>`;
+  }
+
+  function tarjeta(r) {
+    const cab = cabina(r.cabina);
+    const saldo = (r.total || 0) - (r.anticipo || 0);
+    const gcal = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(`${cab.nombre} · ${r.nombre} (${r.id})`) +
+      "&dates=" + r.entrada.replace(/-/g, "") + "/" + r.salida.replace(/-/g, "") +
+      "&details=" + encodeURIComponent(`Tel ${r.telefono} · ${r.personas} personas · ${etiqueta[r.estado]}`);
+    let acc = `<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${telWa(r.telefono)}?text=${encodeURIComponent(msjCliente(r))}">WhatsApp</a>`;
+    if (r.estado === "pendiente") {
+      acc = `<input placeholder="Referencia SINPE" data-ref="${esc(r.id)}" maxlength="40">
+        <button class="btn ok" data-acc="anticipo" data-id="${esc(r.id)}">Confirmar anticipo 50%</button>` + acc +
+        `<button class="btn danger" data-acc="cancelar" data-id="${esc(r.id)}">Cancelar</button>`;
+    } else if (r.estado === "confirmada") {
+      acc += `<button class="btn ok" data-acc="saldo" data-id="${esc(r.id)}">Saldo pagado</button>
+        <a class="btn ghost" target="_blank" rel="noopener" href="${gcal}">Google Calendar</a>
+        <button class="btn danger" data-acc="cancelar" data-id="${esc(r.id)}">Cancelar</button>`;
+    } else if (r.estado === "pagada") {
+      acc += `<a class="btn ghost" target="_blank" rel="noopener" href="${gcal}">Google Calendar</a>`;
+    }
+    return `<article class="res" style="--c:${color[r.estado]}">
+      <div class="top"><span class="cod">${esc(r.id)}</span><span class="badge" style="background:${color[r.estado]}">${esc(etiqueta[r.estado] || r.estado)}</span></div>
+      <dl>
+        <dt>Cliente</dt><dd><b>${esc(r.nombre)}</b> · <a href="tel:${esc(r.telefono)}">${esc(r.telefono)}</a></dd>
+        <dt>Cabina</dt><dd>${esc(cab.nombre)} · ${esc(r.personas)} pers.</dd>
+        <dt>Fechas</dt><dd>${fechaBonita(r.entrada)} → ${fechaBonita(r.salida)} (${esc(r.noches)} n.)</dd>
+        ${r.total ? `<dt>Montos</dt><dd>Total ${colones(r.total)} · Anticipo ${colones(r.anticipo)} · Saldo ${colones(saldo)}</dd>` : ""}
+        ${r.refPago ? `<dt>Ref. pago</dt><dd>${esc(r.refPago)}</dd>` : ""}
+        ${r.notas ? `<dt>Notas</dt><dd>${esc(r.notas)}</dd>` : ""}
+      </dl>
+      <div class="acc">${acc}</div>
+    </article>`;
+  }
+
+  function msjCliente(r) {
+    const cab = cabina(r.cabina);
+    const base = `Hola ${r.nombre}, le saluda Mata Limón 👋\nReserva ${r.id}: ${cab.nombre}, ${fechaBonita(r.entrada)} → ${fechaBonita(r.salida)}.`;
+    if (r.estado === "pendiente") {
+      return base + (r.anticipo
+        ? `\nPara confirmarla, el anticipo del ${C.anticipoPct}% es ${colones(r.anticipo)}` + (C.sinpe.numero ? ` por SINPE Móvil al ${C.sinpe.numero}${C.sinpe.nombre ? " (" + C.sinpe.nombre + ")" : ""}.` : ".") + " Nos manda el comprobante por aquí. ¡Gracias!"
+        : `\nTenemos disponibilidad. Le confirmamos el monto y el anticipo del ${C.anticipoPct}%.`);
+    }
+    if (r.estado === "confirmada") return base + `\n✅ Recibimos su anticipo, la reserva está confirmada.` + (r.total ? ` Saldo al llegar: ${colones(r.total - r.anticipo)}.` : "") + " ¡Los esperamos!";
+    return base + "\n✅ Reserva pagada en su totalidad. ¡Los esperamos!";
+  }
+
+  // ---------- Acciones ----------
+  const docName = id => nombreDoc("clientes", id);
+  const ocup = r => noches(r.entrada, r.salida).map(f => nombreDoc("ocupacion", idOcupacion(r.cabina, f)));
+
+  async function accion(tipo, id, boton) {
+    const r = reservas.find(x => x.id === id); if (!r) return;
+    if (tipo === "cancelar" && boton.dataset.seguro !== "1") {
+      boton.dataset.seguro = "1"; boton.textContent = "¿Seguro? Tocá otra vez";
+      setTimeout(() => { boton.dataset.seguro = ""; boton.textContent = "Cancelar"; }, 4000);
+      return;
+    }
+    boton.disabled = true;
+    const quien = sesion.email || "";
+    let writes;
+    if (tipo === "anticipo") {
+      const ref = (document.querySelector(`[data-ref="${CSS.escape(id)}"]`) || {}).value || "";
+      writes = [
+        { update: { name: docName(id), fields: campos({ estado: "confirmada", pagoAnticipo: true, refPago: ref.trim(), confirmadoPor: quien }) },
+          updateMask: { fieldPaths: ["estado", "pagoAnticipo", "refPago", "confirmadoPor"] },
+          currentDocument: { exists: true },
+          updateTransforms: [{ fieldPath: "fechaPago", setToServerValue: "REQUEST_TIME" }] },
+        ...ocup(r).map((name, i) => ({
+          update: { name, fields: campos({ cabina: r.cabina, fecha: noches(r.entrada, r.salida)[i], reserva: id }) },
+          currentDocument: { exists: false }
+        }))
+      ];
+    } else if (tipo === "saldo") {
+      writes = [{ update: { name: docName(id), fields: campos({ estado: "pagada", pagoTotal: true }) },
+        updateMask: { fieldPaths: ["estado", "pagoTotal"] }, currentDocument: { exists: true },
+        updateTransforms: [{ fieldPath: "fechaSaldo", setToServerValue: "REQUEST_TIME" }] }];
+    } else if (tipo === "cancelar") {
+      writes = [{ update: { name: docName(id), fields: campos({ estado: "cancelada", canceladoPor: quien }) },
+        updateMask: { fieldPaths: ["estado", "canceladoPor"] }, currentDocument: { exists: true } }];
+      if (r.estado === "confirmada" || r.estado === "pagada") writes.push(...ocup(r).map(name => ({ delete: name })));
+    }
+    try {
+      await pedir(":commit", { writes }, await token());
+      toast({ anticipo: "Anticipo confirmado, fechas bloqueadas ✅", saldo: "Marcada como pagada ✅", cancelar: "Reserva cancelada, fechas liberadas" }[tipo]);
+      await cargar();
+    } catch (e) {
+      boton.disabled = false;
+      toast(/ALREADY_EXISTS|FAILED_PRECONDITION/.test(e.status + e.message)
+        ? "Choque de fechas: esa cabina ya tiene otra reserva confirmada en esos días."
+        : "No se pudo guardar: " + e.message);
+    }
+  }
+  document.addEventListener("click", ev => {
+    const b = ev.target.closest("[data-acc]");
+    if (b) accion(b.dataset.acc, b.dataset.id, b);
+  });
+
+  // ---------- Calendario .ics ----------
+  $("b-ics").onclick = () => {
+    const ev = reservas.filter(r => r.estado === "confirmada" || r.estado === "pagada").map(r => [
+      "BEGIN:VEVENT", `UID:${r.id}@matalimon`, `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
+      `DTSTART;VALUE=DATE:${r.entrada.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${r.salida.replace(/-/g, "")}`,
+      `SUMMARY:${cabina(r.cabina).nombre} · ${String(r.nombre).replace(/[,;\n]/g, " ")} (${r.id})`,
+      `DESCRIPTION:Tel ${r.telefono} · ${r.personas} personas · ${etiqueta[r.estado]}`, "END:VEVENT"
+    ].join("\r\n"));
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Mata Limon//Reservas//ES", ...ev, "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = "reservas-mata-limon.ics"; a.click();
+  };
+
+  // ---------- Navegación ----------
+  $("f-cab").innerHTML += C.cabinas.map(c => `<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join("");
+  $("f-cab").onchange = pintar;
+  $("b-prev").onclick = () => { mes = new Date(Date.UTC(mes.getUTCFullYear(), mes.getUTCMonth() - 1, 1)); cargar(); };
+  $("b-next").onclick = () => { mes = new Date(Date.UTC(mes.getUTCFullYear(), mes.getUTCMonth() + 1, 1)); cargar(); };
+
+  // ---------- Inicio ----------
+  if (!listo()) { verLogin("Falta configurar Firebase en config.js (apiKey y projectId)."); $("l-btn").disabled = true; return; }
+  const s = leerSesion();
+  if (s && s.refresh) {
+    sesion = { refresh: s.refresh, email: s.email, vence: 0 };
+    verApp(); cargar();
+  } else verLogin();
+})();
+</script>
+</body>
+</html>

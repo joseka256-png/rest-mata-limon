@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Correos que pueden entrar al panel (admin.html). Crear los usuarios en
+    // Firebase → Authentication → Usuarios, con proveedor Correo/Contraseña.
+    function esAdmin() {
+      return request.auth != null
+        && request.auth.token.email in ['CAMBIAR@correo.com'];
+    }
+
+    // Solicitudes de reserva (datos del cliente). El público solo puede CREAR
+    // una solicitud pendiente; leer, confirmar o cancelar es solo del panel.
+    match /clientes/{id} {
+      allow read, update, delete: if esAdmin();
+      allow create: if
+        request.resource.data.keys().hasOnly(['codigo','nombre','telefono','cabina','cabinaNombre',
+          'entrada','salida','noches','personas','notas','total','anticipo','estado','pagoAnticipo','origen','creado'])
+        && id == request.resource.data.codigo
+        && request.resource.data.estado == 'pendiente'
+        && request.resource.data.pagoAnticipo == false
+        && request.resource.data.creado == request.time
+        && request.resource.data.nombre is string && request.resource.data.nombre.size() >= 2 && request.resource.data.nombre.size() < 80
+        && request.resource.data.telefono is string && request.resource.data.telefono.size() < 20
+        && request.resource.data.entrada is string && request.resource.data.entrada.size() == 10
+        && request.resource.data.salida is string && request.resource.data.salida.size() == 10
+        && request.resource.data.salida > request.resource.data.entrada
+        && request.resource.data.notas is string && request.resource.data.notas.size() <= 300
+        && request.resource.data.personas is int && request.resource.data.personas >= 1 && request.resource.data.personas <= 20;
+    }
+
+    // Noches ocupadas (sin datos personales). Lectura pública para revisar
+    // disponibilidad; solo el panel las crea al confirmar el anticipo.
+    match /ocupacion/{id} {
+      allow read: if true;
+      allow write: if esAdmin();
+    }
+  }
+}
